@@ -1,45 +1,17 @@
 Welcome to the wxCharts wiki!
 
-分时图走势配置（顶部区域）：
+### 说明：
 
-    return {
-        name: 'time-sharing',  //名称
-        width: 'auto',  //绘图canvas宽度（px）
-        height: 200,    //高度
-        axis: {         //坐标轴
-            row: 4,     //显示行数
-            col: 4,     //列数
-            paddingTop: 0,   //顶部留白
-            paddingBottom: 0,
-            paddingLeft: 0,
-            paddingRight: 0,
-            color: '#cdcdcd'   //坐标轴颜色
-        },
-        xAxis: {    
-            data: []  //时间
-        },
-        yAxis: [
-            {   //走势
-                type: 'line',  //线条类型 line:折线 bezierLine:三次赛贝尔曲线
-                lineColor: '#2F6098',
-                background: 'rgba(53,125,222,0.1)',   //走势背景色
-                /*background: function () {  //渐变背景在IOS上会影响均线颜色，这个应该是小程序canvas的bug
-                    return ['rgba(53,125,222,0.3)', 'rgba(0,0,0,0)'];
-                },*/
-                data: []
-            },
-            {   //均线
-                type: 'line',
-                lineColor: '#A96F3E',
-                data: []
-            }
-        ],
-        callback: function (time) {  //回调，所有action绘制完毕执行
-            var page = getCurrentPages();
-            page = page[page.length - 1];
-            page.setData({
-                ts1RenderTime: time
-            });
-        }
-    };
+* 每个行情图都是由上下两部分组成，所以在模板 wxml 文件里对应有两个 canvas，每个 canvas 对应一个配置。
+* 由于使用者不同，真是数据接口格式不同，故 metadata1()和metadata2()需要使用者根据自己的情况将数据源数据转化成绘图数据格式。
 
+### 基本调用方法：
+
+    var data = this.data.tsData;
+    var getOptionTimeSharing1 = function(){
+        return {...} //配置
+    }
+    var canvasID = 'xxx';  //wxml中canvas的id
+    var ts1 = ts(canvasID).init(getOptionTimeSharing1());
+    ts1.metaData1(data, getOptionTimeSharing1()); //数据转化
+    ts1.draw();
