@@ -1,7 +1,8 @@
 Welcome to the wxCharts wiki!
 
 分时图配置：
-`return {
+
+    `return {
         name: type || 'time-sharing',
         width: width || 'auto',
         height: 200,
