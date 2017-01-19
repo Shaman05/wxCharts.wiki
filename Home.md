@@ -7,7 +7,9 @@ Welcome to the wxCharts wiki!
 
 ### 基本调用方法：
 
-    var data = this.data.tsData;
+    var ts = require('../../utils/wxChart/time-sharing'); //wxChart
+    var storage = require('../../utils/storage');  //data set
+    var data = storage.getTsData();
     var getOptionTimeSharing1 = function(){
         return {...} //配置
     }
